@@ -1293,3 +1293,7 @@ select {
   border-radius: 10px;
   border: 1px solid var(--parchment-edge);
 }
+
+/* Подсказка снятия состояний длинным отдыхом */
+.cond-hint { margin-top: 8px; opacity: 0.75; font-style: italic; }
+.chip.clears-long.on { position: relative; }

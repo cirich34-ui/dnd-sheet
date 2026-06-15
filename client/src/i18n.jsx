@@ -120,6 +120,8 @@ const dict = {
     diceToSpend: 'Потратить костей',
     rollAndHeal: '🎲 Бросить и вылечиться',
     healedFor: 'Вылечено: {n}',
+    clearsOnLong: 'Снимается длинным отдыхом',
+    clearsOnLong: 'Cleared by long rest',
     longRestDone: 'Длинный отдых: хиты и кости восстановлены',
     deathSaves: 'Спасброски от смерти',
     successes: 'Успехи',

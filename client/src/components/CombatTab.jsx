@@ -41,12 +41,18 @@ export default function CombatTab({ char, setData, setHp }) {
 
   function longRest() {
     const restore = Math.max(1, Math.floor(dicePool / 2));
+    // Снимаем состояния, которые проходят после длинного отдыха
+    const clearedConditions = { ...d.conditions };
+    CONDITIONS.forEach((c) => {
+      if (c.clearOn === 'long') delete clearedConditions[c.id];
+    });
     setData({
       hp: { max: d.hp.max, current: d.hp.max, temp: 0 },
       hitDiceSpent: Math.max(0, d.hitDiceSpent - restore),
       deathSaves: { s: 0, f: 0 },
       exhaustion: Math.max(0, d.exhaustion - 1), // длинный отдых снимает 1 уровень истощения
       slotsUsed: {}, // восстанавливаем все ячейки заклинаний
+      conditions: clearedConditions, // снимаем долгие состояния
     });
     setRestMsg(t('longRestDone'));
     setTimeout(() => setRestMsg(''), 3000);
@@ -106,13 +112,16 @@ export default function CombatTab({ char, setData, setHp }) {
           {CONDITIONS.map((c) => {
             const on = !!d.conditions[c.id];
             return (
-              <button key={c.id} className={'chip' + (on ? ' on' : '')}
+              <button key={c.id}
+                className={'chip' + (on ? ' on' : '') + (c.clearOn === 'long' ? ' clears-long' : '')}
+                title={c.clearOn === 'long' ? t('clearsOnLong') : undefined}
                 onClick={() => setData({ conditions: { ...d.conditions, [c.id]: !on } })}>
-                {c[lang]}
+                {c[lang]}{c.clearOn === 'long' ? ' 🌙' : ''}
               </button>
             );
           })}
         </div>
+        <p className="mini-label cond-hint">🌙 {t('clearsOnLong')}</p>
         <div className="exhaustion-row">
           <span className="mini-label">{t('exhaustion')}:</span>
           {[0, 1, 2, 3, 4, 5, 6].map((n) => (

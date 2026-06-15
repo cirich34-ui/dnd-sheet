@@ -263,10 +263,6 @@ export default function SheetPage() {
                 ⬆ {t('levelUp')}
               </button>
             )}
-            <div className="save-indicator" aria-live="polite">
-              {saveState === 'saving' && t('saving')}
-              {saveState === 'saved' && '✓ ' + t('saved')}
-            </div>
           </div>
           {imgErr && <div className="error-box">{imgErr}</div>}
           </div>

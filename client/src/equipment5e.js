@@ -121,16 +121,16 @@ export const GEAR = [
 
 // ---------- СОСТОЯНИЯ ----------
 export const CONDITIONS = [
-  { id: 'blinded',       ru: 'Ослеплён',     en: 'Blinded' },
-  { id: 'charmed',       ru: 'Очарован',     en: 'Charmed' },
-  { id: 'deafened',      ru: 'Оглушён (слух)', en: 'Deafened' },
-  { id: 'frightened',    ru: 'Испуган',      en: 'Frightened' },
+  { id: 'blinded',       ru: 'Ослеплён',     en: 'Blinded',       clearOn: 'long' },
+  { id: 'charmed',       ru: 'Очарован',     en: 'Charmed',       clearOn: 'long' },
+  { id: 'deafened',      ru: 'Оглушён (слух)', en: 'Deafened',    clearOn: 'long' },
+  { id: 'frightened',    ru: 'Испуган',      en: 'Frightened',    clearOn: 'long' },
   { id: 'grappled',      ru: 'Схвачен',      en: 'Grappled' },
   { id: 'incapacitated', ru: 'Недееспособен', en: 'Incapacitated' },
   { id: 'invisible',     ru: 'Невидим',      en: 'Invisible' },
   { id: 'paralyzed',     ru: 'Парализован',  en: 'Paralyzed' },
   { id: 'petrified',     ru: 'Окаменел',     en: 'Petrified' },
-  { id: 'poisoned',      ru: 'Отравлен',     en: 'Poisoned' },
+  { id: 'poisoned',      ru: 'Отравлен',     en: 'Poisoned',      clearOn: 'long' },
   { id: 'prone',         ru: 'Сбит с ног',   en: 'Prone' },
   { id: 'restrained',    ru: 'Опутан',       en: 'Restrained' },
   { id: 'stunned',       ru: 'Ошеломлён',    en: 'Stunned' },
