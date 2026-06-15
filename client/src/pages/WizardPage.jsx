@@ -213,7 +213,9 @@ export default function WizardPage() {
         <ol className="steps">
           {STEPS.map((key, i) => (
             <li key={key} className={i === step ? 'cur' : i < step ? 'done' : ''}>
-              <span className="step-num">{i + 1}</span> {t(key)}
+              <button type="button" className="step-jump" onClick={() => setStep(i)}>
+                <span className="step-num">{i + 1}</span> {t(key)}
+              </button>
             </li>
           ))}
         </ol>

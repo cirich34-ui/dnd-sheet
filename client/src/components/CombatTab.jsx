@@ -31,10 +31,15 @@ export default function CombatTab({ char, setData, setHp }) {
     for (let i = 0; i < n; i++) {
       healed += Math.max(0, 1 + Math.floor(Math.random() * hitDie) + conMod);
     }
-    setData({
+    const update = {
       hp: { ...d.hp, current: Math.min(d.hp.max, d.hp.current + healed) },
       hitDiceSpent: d.hitDiceSpent + n,
-    });
+    };
+    // Колдун (Магия Договора) восстанавливает ячейки заклинаний на коротком отдыхе
+    if (char.class === 'warlock') {
+      update.slotsUsed = {};
+    }
+    setData(update);
     setRestMsg(t('healedFor', { n: healed }));
     setTimeout(() => setRestMsg(''), 3000);
   }

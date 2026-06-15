@@ -1297,3 +1297,42 @@ select {
 /* Подсказка снятия состояний длинным отдыхом */
 .cond-hint { margin-top: 8px; opacity: 0.75; font-style: italic; }
 .chip.clears-long.on { position: relative; }
+
+/* ---------- Правки: телефон, кликабельные шаги мастера ---------- */
+
+/* Шаги мастера создания — кликабельные */
+.step-jump {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: background 0.12s;
+}
+.step-jump:hover { background: rgba(125,42,35,0.1); }
+
+/* На телефоне поля Раса/Подраса/Класс/Уровень — в столбик */
+@media (max-width: 560px) {
+  .sheet-head-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .sheet-head-row .head-field,
+  .sheet-head-row .head-field.narrow {
+    width: 100%;
+    min-width: 0;
+  }
+  .sheet-head-row .head-field select,
+  .sheet-head-row .head-field input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  /* Кнопка "Повысить уровень" на всю ширину под полями */
+  .levelup-btn { width: 100%; margin-top: 4px; }
+}
