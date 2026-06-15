@@ -1,0 +1,13 @@
+# docker-compose.yml — запуск одной командой: docker compose up -d
+services:
+  dnd-sheet:
+    build: .
+    container_name: dnd-sheet
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      # База персонажей хранится на сервере, переживает пересборку контейнера
+      - ./data:/app/server/data
+    environment:
+      - PORT=3001

@@ -1,0 +1,19 @@
+{
+  "name": "dnd-sheet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Лист персонажа D&D 5e — веб-приложение",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n СЕРВЕР,КЛИЕНТ -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "serve": "npm run build && npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,18 @@
+# Зависимости
+node_modules/
+**/node_modules/
+
+# Сборка клиента
+client/dist/
+
+# База данных с персонажами и аккаунтами (НЕ выкладывать!)
+server/data/
+data/
+
+# Системное
+.DS_Store
+*.log
+*.zip
+
+# Docker том
+/data/
